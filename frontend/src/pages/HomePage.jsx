@@ -341,7 +341,7 @@ export default function HomePage() {
 
         <div className="grid-container" style={{ position: 'relative', zIndex: 1 }}>
           {t.features.map((item, i) => (
-            <Link to={i === 0 ? "/academics" : i === 1 ? "/admissions" : "/facilities"} className="card" key={i}>
+            <Link to={i === 0 ? "/staff" : i === 1 ? "/admissions" : "/facilities"} className="card" key={i}>
               <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>{FEATURE_EMOJIS[i]}</div>
               <span className="card-meta">PILLAR 0{i + 1}</span>
               <h3>{item.title}</h3>
