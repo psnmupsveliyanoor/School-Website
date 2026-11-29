@@ -46,7 +46,6 @@ export default function Footer() {
                 { to: '/facilities', label: ml ? 'സൗകര്യങ്ങൾ' : 'Facilities' },
                 { to: '/gallery', label: ml ? 'ഗാലറി' : 'Gallery' },
                 { to: '/contact', label: ml ? 'ബന്ധപ്പെടുക' : 'Contact' },
-                { to: '/admin', label: ml ? 'അഡ്മിൻ പോർട്ടൽ' : 'Admin Portal' },
               ].map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to} style={{ color: '#E2E8F0', textDecoration: 'none', transition: 'color 0.3s ease' }} onMouseOver={(e) => e.target.style.color = '#38BDF8'} onMouseOut={(e) => e.target.style.color = '#E2E8F0'}>{label}</Link>
@@ -78,7 +77,7 @@ Thiruvananthapuram, Kerala
         </div>
 
         <div style={{ paddingTop: '2rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)', textAlign: 'center', fontSize: '0.85rem', color: '#64748B' }}>
-          © {year} Auxanovo Educational Framework. All rights reserved.
+          © {year} PSNM UP School — Crafted by AUXANOVO.
         </div>
       </div>
     </footer>

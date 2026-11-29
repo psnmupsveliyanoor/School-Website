@@ -20,7 +20,7 @@ const TRANSLATIONS = {
   en: {
     logo: "AUXANOVO",
     navHome: "Home",
-    navAcademics: "Academics",
+    navTeam: "Our Team",
     navAdmissions: "Admissions",
     navFacilities: "Facilities",
     navContact: "Contact",
@@ -55,7 +55,7 @@ const TRANSLATIONS = {
       "PTA Meeting on Friday"
     ],
     features: [
-      { title: "Academics", desc: "World-class curriculum with innovative learning methods." },
+      { title: "Our Team", desc: "Experienced educators guiding every student with care and mentorship." },
       { title: "Admissions", desc: "Simple admission process with student-first approach." },
       { title: "Facilities", desc: "Modern campus, digital labs, sports & creative spaces." }
     ],
@@ -73,7 +73,7 @@ const TRANSLATIONS = {
   ml: {
     logo: "AUXANOVO",
     navHome: "ഹോം",
-    navAcademics: "അക്കാദമിക്സ്",
+    navTeam: "ഞങ്ങളുടെ ടീം",
     navAdmissions: "അഡ്മിഷൻ",
     navFacilities: "സൗകര്യങ്ങൾ",
     navContact: "ബന്ധപ്പെടുക",
@@ -108,7 +108,7 @@ const TRANSLATIONS = {
       "വെള്ളിയാഴ്ച പിടിഎ യോഗം ചേരുന്നു"
     ],
     features: [
-      { title: "അക്കാദമിക്സ്", desc: "നൂതന പഠന രീതികളുള്ള ലോകോത്തര പാഠ്യപദ്ധതി." },
+      { title: "ഞങ്ങളുടെ ടീം", desc: "ഓരോ വിദ്യാർത്ഥിയെയും കരുതലോടെയും മാർഗ്ഗനിർദ്ദേശത്തോടെയും നയിക്കുന്ന പരിചയസമ്പന്നരായ അധ്യാപകർ." },
       { title: "അഡ്മിഷൻ", desc: "വിദ്യാർത്ഥികൾക്ക് മുൻഗണന നൽകുന്ന ലളിതമായ പ്രവേശന നടപടികൾ." },
       { title: "സൗകര്യങ്ങൾ", desc: "ആധുനിക ക്യാമ്പസ്, ഡിജിറ്റൽ ലാബുകൾ, കായിക-സർഗ്ഗാത്മക ഇടങ്ങൾ." }
     ],
@@ -187,7 +187,7 @@ export default function HomePage() {
         <div className="logo">{t.logo}</div>
         <nav>
           <Link to="/">{t.navHome}</Link>
-          <Link to="/academics">{t.navAcademics}</Link>
+          <Link to="/staff">{t.navTeam}</Link>
           <Link to="/admissions">{t.navAdmissions}</Link>
           <Link to="/facilities">{t.navFacilities}</Link>
         </nav>

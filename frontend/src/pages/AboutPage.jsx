@@ -1,5 +1,5 @@
 import SEO from '../components/SEO';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { localizedText, useLanguage } from '../context/LanguageContext';
 
@@ -190,7 +190,7 @@ function GlassCard({ children, style = {}, className = '' }) {
       style={{
         position: 'relative',
         overflow: 'hidden',
-        padding: '3rem',
+        padding: 'clamp(1.5rem, 7vw, 3rem)',
         borderRadius: S.radiusMd,
         background: S.bgCard,
         backdropFilter: 'blur(20px)',
@@ -261,19 +261,174 @@ function BtnOutline({ children, onClick, as: Tag = 'button', to, type = 'button'
   );
 }
 
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+
+const HERO_IMAGE =
+  'https://res.cloudinary.com/c3jl70ey/image/upload/v1783064289/aboutimage_oyyott.jpg';
+
+function AboutHero({ t, language }) {
+  const sectionRef = useRef(null);
+  const isMl = language === 'ml';
+  const lines = isMl
+    ? ['പി.എസ്.എൻ.എം യു.പി സ്കൂൾ', 'വെളിയന്നൂർ']
+    : ['P.S.N.M U.P. School', 'Veliyannoor'];
+
+  // Parallax through a CSS variable, so scrolling does not re-render the page
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const el = sectionRef.current;
+      if (el) el.style.setProperty('--shift', `${Math.min(window.scrollY, el.offsetHeight) * 0.18}px`);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const scrollNext = () =>
+    sectionRef.current?.nextElementSibling?.scrollIntoView({ behavior: 'smooth' });
+
+  return (
+    <section ref={sectionRef} className={`ah ${isMl ? 'ah--ml' : ''}`}>
+      <div className="ah-frame">
+        <div className="ah-media">
+          <img src={HERO_IMAGE} alt="P.S.N.M U.P. School" />
+        </div>
+        <div className="ah-shade" />
+        <div className="ah-glow" />
+
+        <div className="ah-content">
+          <span className="ah-badge ah-rise">
+            <i />
+            {t.heroBadge}
+          </span>
+
+          <h1 className={`ah-title ${isMl ? 'lang-ml' : ''}`} key={language}>
+            {lines.map((line, i) => (
+              <span className="ah-mask" key={line}>
+                <span
+                  className={`ah-line ${i === 1 ? 'ah-line--accent' : ''}`}
+                  style={{ animationDelay: `${0.2 + i * 0.18}s` }}
+                >
+                  {line}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <div className="ah-bottom ah-rise" style={{ animationDelay: '0.75s' }}>
+            <p className="ah-subtitle">{t.heroSubtitle}</p>
+            <button type="button" className="ah-scroll" onClick={scrollNext}>
+              <span>{t.scroll}</span>
+              <b aria-hidden="true">↓</b>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        .ah { padding: 12px; background: #F0F7FF; }
+        .ah *, .ah *::before, .ah *::after { box-sizing: border-box; }
+        .ah-frame {
+          position: relative; overflow: hidden; isolation: isolate;
+          min-height: calc(100vh - 24px); min-height: calc(100svh - 24px);
+          display: flex; align-items: flex-end;
+          border-radius: 36px; background: #081120; color: #fff;
+          box-shadow: 0 30px 80px rgba(15,23,42,.22);
+        }
+        .ah-media { position: absolute; inset: 0; z-index: -3; transform: translate3d(0, var(--shift, 0px), 0); }
+        .ah-media img { width: 100%; height: 100%; object-fit: cover; animation: ahZoom 14s cubic-bezier(.16,1,.3,1) both; }
+        .ah-shade {
+          position: absolute; inset: 0; z-index: -2;
+          background:
+            linear-gradient(to top, rgba(8,17,32,.94) 0%, rgba(8,17,32,.6) 42%, rgba(8,17,32,.2) 75%, rgba(8,17,32,.45) 100%),
+            linear-gradient(to right, rgba(8,17,32,.5), transparent 65%);
+        }
+        .ah-glow {
+          position: absolute; z-index: -1; width: 620px; height: 620px; left: -200px; bottom: -280px;
+          border-radius: 50%; pointer-events: none;
+          background: radial-gradient(circle, rgba(37,99,235,.45), transparent 68%);
+          filter: blur(60px);
+        }
+        .ah-content { width: 100%; max-width: 1280px; margin: 0 auto; padding: 130px 6% 56px; }
+        .ah-badge {
+          display: inline-flex; align-items: center; gap: .65rem;
+          padding: .6rem 1.2rem; border-radius: 999px;
+          background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.26);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          font-size: .76rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #BAE6FD;
+        }
+        .ah-badge i { width: 8px; height: 8px; border-radius: 50%; background: #22D3EE; box-shadow: 0 0 14px 3px rgba(34,211,238,.7); }
+        .ah-title {
+          margin: 1.4rem 0 2.4rem; font-family: 'Playfair Display', serif; font-weight: 700;
+          font-size: clamp(2.35rem, 8vw, 6.6rem); line-height: 1.08; letter-spacing: -.035em;
+          overflow-wrap: anywhere;
+        }
+        .ah--ml .ah-title {
+          font-family: 'Noto Serif Malayalam', 'Anek Malayalam', serif;
+          font-size: clamp(1.9rem, 5.6vw, 4.4rem); line-height: 1.3; letter-spacing: normal;
+        }
+        .ah-mask { display: block; overflow: hidden; padding: .04em .08em .14em 0; }
+        .ah-line { display: block; animation: ahReveal 1.1s cubic-bezier(.16,1,.3,1) both; }
+        .ah-line--accent {
+          font-style: italic;
+          background: linear-gradient(100deg, #7DD3FC, #60A5FA 45%, #C4B5FD);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .ah--ml .ah-line--accent { font-style: normal; }
+        .ah--ml .ah-mask { padding: .1em .08em .3em 0; margin-bottom: -.12em; }
+        .ah-bottom {
+          display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.8rem;
+          padding-top: 1.8rem; border-top: 1px solid rgba(255,255,255,.22);
+        }
+        .ah-subtitle { margin: 0; max-width: 600px; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.75; color: rgba(255,255,255,.85); }
+        .ah-scroll {
+          display: inline-flex; align-items: center; gap: 1rem; padding: .5rem .5rem .5rem 1.4rem;
+          border-radius: 999px; cursor: pointer; color: #fff; font: inherit;
+          font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-align: left;
+          background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.26);
+          backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          transition: background .3s ease, transform .3s ease;
+        }
+        .ah--ml .ah-scroll { letter-spacing: normal; font-size: .82rem; }
+        .ah-scroll:hover { background: rgba(255,255,255,.2); transform: translateY(-3px); }
+        .ah-scroll:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 3px; }
+        .ah-scroll b {
+          flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+          background: #fff; color: #2563EB; font-size: 1.15rem; animation: ahNudge 2s ease-in-out infinite;
+        }
+        .ah-rise { animation: ahRise .9s cubic-bezier(.16,1,.3,1) both; }
+        @keyframes ahZoom { from { transform: scale(1.16); } to { transform: scale(1.03); } }
+        @keyframes ahReveal { from { transform: translateY(110%); } to { transform: translateY(0); } }
+        @keyframes ahRise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes ahNudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+        @media (max-width: 640px) {
+          .ah { padding: 8px; }
+          .ah-frame { border-radius: 24px; min-height: calc(100vh - 16px); min-height: calc(100svh - 16px); }
+          .ah-content { padding: 110px 22px 28px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ah * { animation: none !important; transition: none !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
 export default function AboutPage() {
-  const [scrollY, setScrollY] = useState(0);
   const [activeImage, setActiveImage] = useState(0);
   const { language } = useLanguage();
   const t = TRANSLATIONS[language];
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -350,146 +505,7 @@ export default function AboutPage() {
 
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-        {/* Parallax Background Image */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            transform: `translateY(${scrollY * 0.5}px)`,
-            transition: 'transform 0.1s ease-out',
-          }}
-        >
-          <img
-            src="https://res.cloudinary.com/c3jl70ey/image/upload/v1783064289/aboutimage_oyyott.jpg"
-            alt="P.S.N.M U.P. School"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
-        </div>
-
-        {/* Dark Gradient Overlay */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(to bottom, rgba(8,17,32,.55), rgba(8,17,32,.42), rgba(8,17,32,.68))',
-          }}
-        />
-
-        {/* Content */}
-        <div style={{ position: 'relative', zIndex: 1, maxWidth: 900, margin: '0 auto', padding: '0 6%', textAlign: 'center', color: 'white' }}>
-          {/* Since 1976 Badge */}
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '0.7rem 1.6rem',
-              borderRadius: 999,
-              background: 'rgba(255,255,255,.16)',
-              backdropFilter: 'blur(18px)',
-              border: '1px solid rgba(255,255,255,.28)',
-              boxShadow: '0 10px 35px rgba(255,255,255,.08)',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              textTransform: 'uppercase',
-              letterSpacing: '.22em',
-              color: '#7DD3FC',
-              marginBottom: '2.2rem',
-              animation: 'fadeInUp 1s ease-out both',
-            }}
-          >
-            {t.heroBadge}
-          </span>
-
-          {/* Main Heading */}
-          <h1
-            className={language === 'ml' ? 'lang-ml' : ''}
-            aria-label={t.heroTitle}
-            style={{
-              fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-              fontSize: language === 'ml' ? 'clamp(2.4rem, 5.5vw, 4.2rem)' : 'clamp(3rem, 7vw, 5.5rem)',
-              fontWeight: 700,
-              lineHeight: 1.05,
-              letterSpacing: language === 'ml' ? 'normal' : '-0.04em',
-              marginBottom: '1.5rem',
-            }}
-          >
-            {(() => {
-              let idx = 0;
-              const lines = language === 'ml' ? ['പി.എസ്.എൻ.എം യു.പി സ്കൂൾ', 'വെളിയന്നൂർ'] : ['P.S.N.M U.P. School', 'Veliyannoor'];
-              return lines.map((line, li) => (
-                <span key={li} style={{ display: 'block' }}>
-                  {line.split(' ').map((word, wi, arr) => (
-                    <span key={wi} style={{ display: 'inline' }}>
-                      <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
-                        {language === 'ml' ? (
-                          <span
-                            aria-hidden="true"
-                            style={{
-                              display: 'inline-block',
-                              animation: 'letterFall 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28) both',
-                              animationDelay: `${0.15 + wi * 0.1}s`,
-                            }}
-                          >
-                            {word}
-                          </span>
-                        ) : (
-                          word.split('').map((ch, ci) => {
-                            const delay = 0.15 + idx * 0.035;
-                            idx++;
-                            return (
-                              <span
-                                key={ci}
-                                aria-hidden="true"
-                                style={{
-                                  display: 'inline-block',
-                                  animation: 'letterFall 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28) both',
-                                  animationDelay: `${delay}s`,
-                                }}
-                              >
-                                {ch}
-                              </span>
-                            );
-                          })
-                        )}
-                      </span>
-                      {wi < arr.length - 1 ? ' ' : ''}
-                    </span>
-                  ))}
-                </span>
-              ));
-            })()}
-          </h1>
-
-          {/* Subheading */}
-          <p
-            style={{
-              fontSize: 'clamp(1.05rem, 2vw, 1.3rem)',
-              color: 'rgba(255,255,255,0.82)',
-              maxWidth: 680,
-              margin: '0 auto',
-              animation: 'fadeInUp 1s ease-out 0.6s both',
-            }}
-          >
-            {t.heroSubtitle}
-          </p>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div style={{ position: 'absolute', bottom: 40, left: '50%', transform: 'translateX(-50%)', zIndex: 2 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.6rem' }}>
-            <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,.72)', textTransform: 'uppercase', letterSpacing: '.18em', fontWeight: 700 }}>
-              {t.scroll}
-            </span>
-            <svg className="auxanovo-bounce" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </div>
-        </div>
-      </section>
+      <AboutHero t={t} language={language} />
 
       {/* ── History & Mission ───────────────────────────────────────────── */}
       <section style={{ position: 'relative', padding: '8rem 6%', background: S.bgSoft }}>
@@ -497,7 +513,7 @@ export default function AboutPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
               gap: '4rem',
               alignItems: 'center',
               marginBottom: '4rem',
@@ -578,7 +594,7 @@ export default function AboutPage() {
           </div>
 
           {/* MISSION STATEMENT */}
-          <GlassCard style={{ textAlign: 'center', padding: '3rem' }}>
+          <GlassCard style={{ textAlign: 'center', padding: 'clamp(1.5rem, 7vw, 3rem)' }}>
             <h3
               className={language === 'ml' ? 'lang-ml' : ''}
               style={{
@@ -649,7 +665,7 @@ export default function AboutPage() {
           >
             {t.pillarsTitle}
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '2rem' }}>
             {PREMIUM_FEATURES.map(({ meta, title, desc }, idx) => (
               <GlassCard key={idx}>
                 <SectionLabel>{localizedText(meta, language)}</SectionLabel>
@@ -700,7 +716,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '2rem' }}>
             {CAMPUS_FEATURES.map(({ title, desc }, idx) => (
               <GlassCard key={idx}>
                 <h3
@@ -762,7 +778,7 @@ export default function AboutPage() {
             {t.valuesTitle}
           </h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '3rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '3rem' }}>
             {/* KNOWLEDGE */}
             <div>
               <h3 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: '1.05rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.16em', color: 'white', marginBottom: '1rem' }}>
@@ -845,7 +861,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '2rem' }}>
             {TESTIMONIALS.map(({ name, role, quote }, i) => (
               <GlassCard key={i} style={{ display: 'flex', flexDirection: 'column' }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: '2.6rem', color: S.accentPrimary, opacity: 0.35, lineHeight: 1, marginBottom: '0.6rem' }}>
@@ -874,17 +890,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Footer ───────────────────────────────────────────────────────── */}
-      <footer
-        style={{
-          padding: '5rem 6%',
-          textAlign: 'center',
-          color: '#475569',
-          borderTop: '1px solid rgba(15,23,42,.06)',
-        }}
-      >
-        <p>{t.footer}</p>
-      </footer>
 
       {/* Keyframe + pseudo-class injection (mirrors AdmissionPage's styles.css behaviors not expressible inline) */}
       <style>{`
@@ -892,19 +897,6 @@ export default function AboutPage() {
           0%, 100% { transform: translateY(0px) translateX(0px); }
           50%       { transform: translateY(-30px) translateX(20px); }
         }
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(30px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes letterFall {
-          0% { opacity: 0; transform: translateY(-60px) rotate(-8deg); }
-          100% { opacity: 1; transform: translateY(0) rotate(0); }
-        }
-        @keyframes auxBounce {
-          0%, 100% { transform: translateY(0); }
-          50%       { transform: translateY(8px); }
-        }
-        .auxanovo-bounce { animation: auxBounce 2s ease-in-out infinite; }
         .auxanovo-navlink { position: relative; transition: .35s ease; }
         .auxanovo-navlink::after {
           content: "";

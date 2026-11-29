@@ -1,5 +1,6 @@
 import SEO from '../components/SEO';
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { getEvents } from '../services/api';
 import { localizedText, useLanguage } from '../context/LanguageContext';
 
@@ -36,47 +37,54 @@ function formatDate(d) {
 function EventModal({ event, onClose, language }) {
   if (!event) return null;
 
-  return (
+  // Portal to <body> so the popup always sits above the fixed navbar
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 flex items-center justify-center p-3 sm:p-4"
+      role="dialog"
+      aria-modal="true"
       onClick={onClose}
-      style={{ animation: 'fadeIn .3s ease' }}
+      style={{ zIndex: 9999, animation: 'fadeIn .3s ease' }}
     >
       <SEO title="Events" />
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" />
 
       {/* Modal */}
       <div
-        className="relative w-full max-w-2xl max-h-[92vh] min-h-0 flex flex-col overflow-hidden rounded-3xl border border-white/40"
+        className="relative w-full max-w-2xl min-h-0 flex flex-col overflow-hidden rounded-3xl border border-white/40"
         onClick={(e) => e.stopPropagation()}
         style={{
+          maxHeight: 'calc(100dvh - 24px)',
           fontFamily: "'Plus Jakarta Sans', sans-serif",
-          background: 'rgba(255,255,255,0.85)',
-          backdropFilter: 'blur(24px)',
-          boxShadow: '0 25px 80px rgba(15,23,42,0.18)',
+          background: 'rgba(255,255,255,0.96)',
+          boxShadow: '0 25px 80px rgba(15,23,42,0.35)',
           animation: 'modalIn .35s cubic-bezier(.16,1,.3,1)',
         }}
       >
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
-          style={{ background: 'rgba(255,255,255,0.8)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.6)' }}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <line x1="4" y1="4" x2="12" y2="12" />
-            <line x1="12" y1="4" x2="4" y2="12" />
-          </svg>
-        </button>
+        {/* Close button: in its own bar, so it never overlaps the image */}
+        <div className="flex shrink-0 justify-end px-3 pt-3">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            autoFocus
+            className="w-11 h-11 rounded-full flex items-center justify-center bg-slate-900 text-white hover:bg-blue-600 transition-colors cursor-pointer"
+          >
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <line x1="4" y1="4" x2="12" y2="12" />
+              <line x1="12" y1="4" x2="4" y2="12" />
+            </svg>
+          </button>
+        </div>
 
         {/* Full image */}
-        <div className="overflow-y-auto modal-scroll flex flex-col items-center p-4 sm:p-6">
+        <div className="min-h-0 overflow-y-auto modal-scroll flex flex-col items-center px-4 pt-3 pb-5 sm:px-6">
           <img
             src={event.imageUrl || 'https://placehold.co/800x500?text=Event'}
             alt={localizedText({ en: event.title, ml: event.titleMl }, language)}
             className="w-full h-auto shrink-0 rounded-2xl object-contain"
-            style={{ maxHeight: '72vh' }}
+            style={{ maxHeight: 'max(240px, calc(100dvh - 220px))' }}
           />
           <div className="w-full text-center mt-5 px-2">
             {event.date && (
@@ -93,7 +101,8 @@ function EventModal({ event, onClose, language }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

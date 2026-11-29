@@ -5,10 +5,10 @@ import { localizedText, useLanguage } from '../context/LanguageContext';
 
 const TRANSLATIONS = {
   en: {
-    heroBadge: "Admissions Open 2026–27",
+    heroBadge: "Admissions Open ",
     heroTitle1: "Begin Your Journey at ",
     heroTitle2: "PSNM.",
-    heroSubtitle: "We welcome curious minds and driven learners from across Kerala. Explore our admission process, seat availability, and apply for the 2026–27 academic year today.",
+    heroSubtitle: "We welcome curious minds and driven learners from across Kerala. Explore our admission process, seat availability, and apply for the next academic year today.",
     applyNow: "Apply Now",
     viewProcess: "View Process",
     stat1Label: "Classes Offered",
@@ -42,7 +42,6 @@ const TRANSLATIONS = {
     faqTitle: "Frequently Asked Questions",
     faqMore: "Have more questions?",
     faqContact: "Contact the admissions office →",
-    ctaLabel: "Admissions Open 2026",
     ctaTitle: "Ready to take the first step?",
     ctaDesc: "Join thousands of PSNM alumni who've gone on to achieve great things. Seats are limited — apply early to secure your child's place.",
     ctaApply: "Apply Now",
@@ -50,10 +49,10 @@ const TRANSLATIONS = {
     footer: "© 2026 PSNM School — Crafted by AUXANOVO"
   },
   ml: {
-    heroBadge: "പ്രവേശനം ആരംഭിച്ചിരിക്കുന്നു 2026–27",
+    heroBadge: "പ്രവേശനം ആരംഭിച്ചിരിക്കുന്നു ",
     heroTitle1: "നിങ്ങളുടെ യാത്ര ആരംഭിക്കുക ",
     heroTitle2: "PSNM-ൽ.",
-    heroSubtitle: "കേരളത്തിലുടനീളമുള്ള വിദ്യാർത്ഥികളെ ഞങ്ങൾ സ്വാഗതം ചെയ്യുന്നു. ഞങ്ങളുടെ പ്രവേശന പ്രക്രിയ, സീറ്റ് ലഭ്യത എന്നിവയെക്കുറിച്ച് അറിയുകയും 2026-27 അധ്യയന വർഷത്തേക്കായി ഇന്ന് തന്നെ അപേക്ഷിക്കുകയും ചെയ്യുക.",
+    heroSubtitle: "കേരളത്തിലുടനീളമുള്ള വിദ്യാർത്ഥികളെ ഞങ്ങൾ സ്വാഗതം ചെയ്യുന്നു. ഞങ്ങളുടെ പ്രവേശന പ്രക്രിയ, സീറ്റ് ലഭ്യത എന്നിവയെക്കുറിച്ച് അറിയുകയും അടുത്ത അധ്യയന വർഷത്തേക്കായി ഇന്ന് തന്നെ അപേക്ഷിക്കുകയും ചെയ്യുക.",
     applyNow: "ഇപ്പോൾ അപേക്ഷിക്കുക",
     viewProcess: "പ്രക്രിയ കാണുക",
     stat1Label: "ക്ലാസുകൾ",
@@ -87,7 +86,6 @@ const TRANSLATIONS = {
     faqTitle: "പതിവായി ചോദിക്കുന്ന ചോദ്യങ്ങൾ",
     faqMore: "കൂടുതൽ ചോദ്യങ്ങളുണ്ടോ?",
     faqContact: "അഡ്മിഷൻ ഓഫീസുമായി ബന്ധപ്പെടുക →",
-    ctaLabel: "പ്രവേശനം 2026",
     ctaTitle: "ആദ്യ ചുവടുവെക്കാൻ തയ്യാറാണോ?",
     ctaDesc: "വലിയ നേട്ടങ്ങൾ കൈവരിച്ച ആയിരക്കണക്കിന് PSNM പൂർവ്വ വിദ്യാർത്ഥികളോടൊപ്പം ചേരുക. സീറ്റുകൾ പരിമിതമാണ് — നിങ്ങളുടെ കുട്ടിയുടെ സ്ഥാനം ഉറപ്പാക്കാൻ നേരത്തെ അപേക്ഷിക്കുക.",
     ctaApply: "ഇപ്പോൾ അപേക്ഷിക്കുക",
@@ -95,6 +93,10 @@ const TRANSLATIONS = {
     footer: "© 2026 PSNM സ്കൂൾ — തയ്യാറാക്കിയത് AUXANOVO"
   }
 };
+
+// Replace with the photo you want beside the document checklist
+const ADMISSION_PHOTO =
+  'https://res.cloudinary.com/c3jl70ey/image/upload/v1783146008/side1_orhmjc.jpg';
 
 const STEPS = [
   {
@@ -196,6 +198,7 @@ const S = {
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function SectionLabel({ children, light = false }) {
+  const { language } = useLanguage();
   return (
     <span
       style={{
@@ -203,7 +206,7 @@ function SectionLabel({ children, light = false }) {
         fontSize: '0.78rem',
         fontWeight: 700,
         textTransform: 'uppercase',
-        letterSpacing: '0.22em',
+        letterSpacing: language === 'ml' ? 'normal' : '0.22em',
         color: light ? '#7DD3FC' : S.accentPrimary,
         marginBottom: '1.2rem',
       }}
@@ -425,6 +428,7 @@ function FAQ({ q, a, language }) {
 export default function AdmissionPage() {
   const { language } = useLanguage();
   const t = TRANSLATIONS[language];
+  const officeHours = t.infoItems[2];
 
   // Load demo fonts (Playfair Display + Plus Jakarta Sans) to match index.html exactly
   useEffect(() => {
@@ -451,6 +455,7 @@ export default function AdmissionPage() {
         `,
         color: '#0F172A',
         lineHeight: 1.7,
+        overflowWrap: 'break-word',
         overflowX: 'hidden',
         WebkitFontSmoothing: 'antialiased',
         position: 'relative',
@@ -510,9 +515,9 @@ export default function AdmissionPage() {
             aria-label={`${t.heroTitle1}${t.heroTitle2}`}
             style={{
               fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-              fontSize: 'clamp(4rem, 9vw, 7rem)',
+              fontSize: language === 'ml' ? 'clamp(2rem, 7.5vw, 5rem)' : 'clamp(2.8rem, 9vw, 7rem)',
               fontWeight: 700,
-              lineHeight: 1.05,
+              lineHeight: language === 'ml' ? 1.3 : 1.05,
               letterSpacing: language === 'ml' ? 'normal' : '-0.04em',
               color: '#0F172A',
               maxWidth: 1100,
@@ -524,7 +529,7 @@ export default function AdmissionPage() {
               const renderText = (text) => {
                 return text.split(' ').map((word, wi, arr) => (
                   <span key={wi} style={{ display: 'inline' }}>
-                    <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+                    <span style={{ display: 'inline-block', whiteSpace: language === 'ml' ? 'normal' : 'nowrap', maxWidth: '100%' }}>
                       {language === 'ml' ? (
                         <span
                           aria-hidden="true"
@@ -581,13 +586,7 @@ export default function AdmissionPage() {
           </p>
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            <BtnPrimary
-              onClick={() => {
-                document.getElementById('process-section')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              {t.applyNow}
-            </BtnPrimary>
+            
             <BtnOutline
               onClick={() =>
                 document.getElementById('process-section')?.scrollIntoView({ behavior: 'smooth' })
@@ -602,7 +601,7 @@ export default function AdmissionPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+            gridTemplateColumns: `repeat(auto-fit, minmax(min(${language === 'ml' ? 220 : 160}px, 100%), 1fr))`,
             gap: '1.2rem',
             marginTop: '5rem',
             position: 'relative',
@@ -631,10 +630,10 @@ export default function AdmissionPage() {
                 className={language === 'ml' ? 'lang-ml' : ''}
                 style={{
                   fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-                  fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
+                  fontSize: language === 'ml' ? 'clamp(1.15rem, 1.8vw, 1.45rem)' : 'clamp(1.35rem, 2vw, 2rem)',
                   fontWeight: 700,
                   color: S.accentPrimary,
-                  lineHeight: 1.1,
+                  lineHeight: language === 'ml' ? 1.5 : 1.1,
                   marginBottom: '0.4rem',
                 }}
               >
@@ -645,7 +644,7 @@ export default function AdmissionPage() {
                   fontSize: '0.72rem',
                   fontWeight: 700,
                   textTransform: 'uppercase',
-                  letterSpacing: '0.16em',
+                  letterSpacing: language === 'ml' ? 'normal' : '0.16em',
                   color: '#475569',
                 }}
               >
@@ -664,7 +663,7 @@ export default function AdmissionPage() {
             className={language === 'ml' ? 'lang-ml' : ''}
             style={{
               fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-              fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+              fontSize: language === 'ml' ? 'clamp(1.7rem, 4.2vw, 2.8rem)' : 'clamp(2.2rem, 5vw, 3.5rem)',
               fontWeight: 700,
               letterSpacing: language === 'ml' ? 'normal' : '-0.04em',
               lineHeight: 1.05,
@@ -750,7 +749,7 @@ export default function AdmissionPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: '4rem',
             alignItems: 'center',
             position: 'relative',
@@ -765,7 +764,7 @@ export default function AdmissionPage() {
               className={language === 'ml' ? 'lang-ml' : ''}
               style={{
                 fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-                fontSize: 'clamp(2.2rem, 5vw, 3.2rem)',
+                fontSize: language === 'ml' ? 'clamp(1.7rem, 4.2vw, 2.8rem)' : 'clamp(2.2rem, 5vw, 3.2rem)',
                 fontWeight: 700,
                 letterSpacing: language === 'ml' ? 'normal' : '-0.04em',
                 lineHeight: 1.05,
@@ -843,105 +842,81 @@ export default function AdmissionPage() {
             </ul>
           </div>
 
-          {/* Admission Information Card */}
-          <div
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              padding: '3rem',
-              borderRadius: S.radiusMd,
-              background:
-                'linear-gradient(135deg, #1e40af 0%, #7C3AED 100%)',
-              color: 'white',
-              boxShadow: '0 25px 80px rgba(37,99,235,0.28)',
-            }}
-          >
-            {/* Glow orb */}
-            <div
+          {/* School photo + floating info badge */}
+          <div style={{ width: '100%', maxWidth: 540, justifySelf: 'center' }}>
+            <img
+              src={ADMISSION_PHOTO}
+              alt="P.S.N.M U.P. School campus"
+              loading="lazy"
               style={{
-                position: 'absolute',
-                top: '-60px',
-                right: '-60px',
-                width: 280,
-                height: 280,
-                borderRadius: '50%',
-                background:
-                  'radial-gradient(circle, rgba(6,182,212,.3), transparent 70%)',
-                filter: 'blur(50px)',
-                pointerEvents: 'none',
+                display: 'block',
+                width: '100%',
+                aspectRatio: '4 / 5',
+                maxHeight: 600,
+                objectFit: 'cover',
+                borderRadius: S.radiusLg,
+                background: '#DBEAFE',
+                boxShadow: S.shadowPremium,
               }}
             />
 
             <div
               style={{
                 position: 'relative',
-                zIndex: 1,
+                width: 'min(320px, 92%)',
+                boxSizing: 'border-box',
+                margin: '-5rem 0 0 auto',
+                right: 'clamp(0.6rem, 3vw, 1.25rem)',
+                padding: 'clamp(1rem, 5vw, 1.5rem)',
+                borderRadius: S.radiusMd,
+                background: '#FFFFFF',
+                boxShadow: '0 20px 50px rgba(15,23,42,0.18)',
               }}
             >
-              <p
-                style={{
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.22em',
-                  color: '#7DD3FC',
-                  marginBottom: '1.8rem',
-                }}
-              >
-                {t.infoTitle}
-              </p>
-
-              <div>
-                {t.infoItems.map(({ event, value }, i, arr) => (
-                  <div
-                    key={event}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '1rem',
-                      borderBottom:
-                        i < arr.length - 1
-                          ? '1px solid rgba(255,255,255,0.12)'
-                          : 'none',
-                      paddingBottom: i < arr.length - 1 ? '1rem' : 0,
-                      marginBottom: i < arr.length - 1 ? '1rem' : 0,
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: '0.9rem',
-                        color: 'rgba(255,255,255,0.8)',
-                      }}
-                    >
-                      {event}
-                    </span>
-
-                    <span
-                      style={{
-                        fontSize: '0.9rem',
-                        fontWeight: 700,
-                        color: 'white',
-                        textAlign: 'right',
-                      }}
-                    >
-                      {value}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div style={{ marginTop: '2rem' }}>
-                <BtnOutline
-                  to="/contact"
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                <span
+                  aria-hidden="true"
                   style={{
-                    fontSize: '0.88rem',
-                    padding: '0.7rem 1.5rem',
+                    flexShrink: 0,
+                    width: 46,
+                    height: 46,
+                    borderRadius: '50%',
+                    background: 'rgba(37,99,235,0.1)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                 >
-                  {t.contactBtn}
-                </BtnOutline>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={S.accentPrimary} strokeWidth="2" strokeLinecap="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3 2" />
+                  </svg>
+                </span>
+                <div>
+                  <p style={{ margin: 0, fontSize: '0.75rem', fontWeight: 600, color: '#64748B', lineHeight: 1.5 }}>
+                    {officeHours.event}
+                  </p>
+                  <p style={{ margin: 0, fontSize: 'clamp(0.95rem, 4.2vw, 1.05rem)', fontWeight: 700, color: '#0F172A', lineHeight: 1.5, whiteSpace: 'nowrap' }}>
+                    {officeHours.value}
+                  </p>
+                </div>
               </div>
+
+              <BtnOutline
+                to="/contact"
+                style={{
+                  display: 'flex',
+                  marginTop: '1.1rem',
+                  padding: '0.8rem 1rem',
+                  fontSize: '0.86rem',
+                  textAlign: 'center',
+                  background: 'linear-gradient(135deg, #2563EB, #7C3AED)',
+                  border: 'none',
+                  color: '#FFFFFF',
+                }}
+              >
+                {t.contactBtn}
+              </BtnOutline>
             </div>
           </div>
         </div>
@@ -1014,8 +989,8 @@ export default function AdmissionPage() {
             className={language === 'ml' ? 'lang-ml' : ''}
             style={{
               fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-              fontSize: 'clamp(2rem, 5vw, 4rem)',
-              lineHeight: 1.2,
+              fontSize: language === 'ml' ? 'clamp(1.15rem, 3.8vw, 2.7rem)' : 'clamp(2rem, 5vw, 4rem)',
+              lineHeight: language === 'ml' ? 1.5 : 1.2,
               fontWeight: 600,
               color: 'white',
               margin: '0 0 2rem',
@@ -1037,7 +1012,7 @@ export default function AdmissionPage() {
             className={language === 'ml' ? 'lang-ml' : ''}
             style={{
               fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-              fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+              fontSize: language === 'ml' ? 'clamp(1.7rem, 4.2vw, 2.8rem)' : 'clamp(2.2rem, 5vw, 3.5rem)',
               fontWeight: 700,
               letterSpacing: language === 'ml' ? 'normal' : '-0.04em',
               lineHeight: 1.05,
@@ -1091,13 +1066,13 @@ export default function AdmissionPage() {
             margin: '0 auto',
           }}
         >
-          <SectionLabel light>{t.ctaLabel}</SectionLabel>
+          
           <blockquote
             className={language === 'ml' ? 'lang-ml' : ''}
             style={{
               fontFamily: language === 'ml' ? "'Noto Serif Malayalam', 'Anek Malayalam', serif" : "'Playfair Display', serif",
-              fontSize: 'clamp(2rem, 5vw, 4rem)',
-              lineHeight: 1.2,
+              fontSize: language === 'ml' ? 'clamp(1.15rem, 3.8vw, 2.7rem)' : 'clamp(2rem, 5vw, 4rem)',
+              lineHeight: language === 'ml' ? 1.5 : 1.2,
               fontWeight: 600,
               color: 'white',
               margin: '0 0 2.5rem',
@@ -1109,13 +1084,6 @@ export default function AdmissionPage() {
             {t.ctaDesc}
           </p>
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <BtnPrimary
-              onClick={() => {
-                document.getElementById('process-section')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              {t.ctaApply}
-            </BtnPrimary>
             <BtnOutline to="/contact">
               {t.ctaCall}
             </BtnOutline>
@@ -1123,17 +1091,7 @@ export default function AdmissionPage() {
         </div>
       </section>
 
-      {/* ── Footer ───────────────────────────────────────────────────────── */}
-      <footer
-        style={{
-          padding: '5rem 6%',
-          textAlign: 'center',
-          color: '#475569',
-          borderTop: '1px solid rgba(15,23,42,.06)',
-        }}
-      >
-        <p>{t.footer}</p>
-      </footer>
+      
 
       {/* Keyframe + pseudo-class injection */}
       <style>{`
