@@ -122,9 +122,6 @@ export default function AdminLogin() {
             </button>
           </form>
 
-          <p className="text-center text-xs text-white/40 mt-8 font-medium">
-            Default credentials: <span className="font-mono text-white/60 bg-white/5 px-2 py-0.5 rounded">admin / admin123</span>
-          </p>
         </div>
       </motion.div>
     </div>
